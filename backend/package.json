@@ -1,0 +1,25 @@
+{
+  "name": "@ibms/backend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js",
+    "db:generate": "prisma generate",
+    "db:studio": "prisma studio"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.0",
+    "zod": "^4.1.0",
+    "pg": "^8.16.0",
+    "@prisma/client": "^7.0.0",
+    "@prisma/adapter-pg": "^7.0.0"
+  },
+  "devDependencies": {
+    "prisma": "^7.0.0",
+    "supertest": "^7.1.0"
+  }
+}
