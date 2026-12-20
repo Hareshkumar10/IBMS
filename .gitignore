@@ -37,3 +37,10 @@ __pycache__/
 *.log
 playwright-report/
 test-results/
+*.csv
+*.xlsx
+*.xls
+*.parquet
+*.pkl
+*.joblib
+research-output/

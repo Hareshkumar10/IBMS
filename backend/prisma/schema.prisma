@@ -1,0 +1,83 @@
+generator client {
+    provider = "prisma-client-js"
+}
+
+datasource db {
+    provider = "postgresql"
+}
+
+model Business {
+    id          String               @id @default(cuid())
+    name        String
+    createdAt   DateTime             @default(now())
+    memberships BusinessMembership[]
+    branches    Branch[]
+}
+
+enum Role {
+    OWNER
+    ADMIN
+    STAFF
+}
+
+model User {
+    id           String               @id @default(cuid())
+    name         String
+    email        String               @unique
+    passwordHash String
+    active       Boolean              @default(true)
+    createdAt    DateTime             @default(now())
+    memberships  BusinessMembership[]
+    sessions     Session[]
+}
+
+model BusinessMembership {
+    userId            String
+    businessId        String
+    role              Role
+    active            Boolean            @default(true)
+    branchAssignments BranchAssignment[]
+
+    user     User     @relation(fields: [userId], references: [id])
+    business Business @relation(fields: [businessId], references: [id])
+
+    @@id([userId, businessId])
+    @@index([businessId])
+}
+
+model Session {
+    tokenHash String   @id
+    userId    String
+    expiresAt DateTime
+    createdAt DateTime @default(now())
+
+    user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+    @@index([userId])
+    @@index([expiresAt])
+}
+
+model Branch {
+    id          String             @id @default(cuid())
+    name        String
+    businessId  String
+    createdAt   DateTime           @default(now())
+    assignments BranchAssignment[]
+
+    business Business @relation(fields: [businessId], references: [id])
+
+    @@unique([id, businessId])
+    @@index([businessId])
+}
+
+model BranchAssignment {
+    userId     String
+    businessId String
+    branchId   String
+
+    membership BusinessMembership @relation(fields: [userId, businessId], references: [userId, businessId], onUpdate: Restrict)
+    branch     Branch             @relation(fields: [branchId, businessId], references: [id, businessId], onUpdate: Restrict)
+
+    @@id([userId, businessId, branchId])
+    @@index([branchId, businessId])
+}

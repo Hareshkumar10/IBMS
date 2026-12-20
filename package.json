@@ -10,6 +10,9 @@
     "node": ">=22.18.0 <23"
   },
   "scripts": {
+    "db:start": "powershell -NoProfile -File scripts/start-local-db.ps1",
+    "test": "npm test -w backend && npm test -w frontend -- --run",
+    "test:browser": "playwright test",
     "dev": "concurrently -k -n frontend,backend \"npm run dev -w frontend\" \"npm run dev -w backend\"",
     "build": "npm run build -w frontend",
     "start": "npm run start -w backend"
